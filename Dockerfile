@@ -1,9 +1,9 @@
-FROM ruby:3.0
-ENV RAILS_VERSION 7.0.4.3
+FROM ruby:4.0
+ENV RAILS_VERSION 8.1.4.1
 
 RUN apt-get update -qq && apt-get install -y nodejs npm
 # Bugfix for https://github.com/rubyjs/mini_racer/issues/220#issuecomment-1010724771
-RUN gem update --system 3.4.22
+RUN gem update --system 4.0.20
 
 # Run docker as a non-root user to avoid having to chown generated files while developing
 ENV APP_PATH=/rswag/

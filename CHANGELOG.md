@@ -34,6 +34,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Changed
 
+- Remove the upper bound on the Rails dependencies (activesupport, railties, actionpack) so future Rails releases are not blocked
+
 ## Fixed
 
 - Force version of concurrent-ruby for rails version >= 6 and <= 7.2
