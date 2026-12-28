@@ -348,6 +348,13 @@ module Rswag
             it "serializes first 'body' parameter to JSON string" do
               expect(request[:payload]).to eq('{"text":"Some comment"}')
             end
+
+            it 'preserves the nested body without adding the parameter name' do
+              metadata[:operation][:parameters].first[:name] = 'payload'
+              example.request_params['payload'] = { comment: { text: 'Some comment' } }
+
+              expect(JSON.parse(request[:payload])).to eq('comment' => { 'text' => 'Some comment' })
+            end
           end
 
           context 'JSON:API payload' do

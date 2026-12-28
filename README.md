@@ -210,6 +210,38 @@ response '201', 'blog created' do
 end
 ```
 
+#### Nested JSON request bodies
+
+The name of an `in: :body` parameter selects a value from `request_params`.
+Rswag serializes that value as the entire JSON body. If your API expects a
+top-level key such as `device`, include it in both the schema and the value:
+
+```ruby
+consumes 'application/json'
+
+parameter name: :registration, in: :body, required: true, schema: {
+  type: :object,
+  required: ['device'],
+  properties: {
+    device: {
+      type: :object,
+      required: ['vendor'],
+      properties: { vendor: { type: :string } }
+    }
+  }
+}
+
+response '201', 'device registered' do
+  let(:request_params) { { 'registration' => { device: { vendor: 'example' } } } }
+
+  run_test!
+end
+```
+
+This sends `{"device":{"vendor":"example"}}`. Rails can also add a
+controller-derived key to `params` when parameter wrapping is enabled.
+Inspect the raw request body to see the JSON that Rswag sent.
+
 If you want to do additional validation on the response, pass a block to the __run_test!__ method:
 
 ```ruby
